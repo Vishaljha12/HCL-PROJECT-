@@ -1,0 +1,148 @@
+-- ============================================================================
+-- Phase 3: Oracle Star Schema Creation Script
+-- Project: Airline Delay and Cancellation Analysis
+-- Target RDBMS: Oracle Database 19c / 21c / 23ai Free / XE
+-- ============================================================================
+-- Beginner Note:
+--   A Star Schema has one central "Fact" table (FACT_FLIGHTS) storing flight
+--   events/metrics, surrounded by "Dimension" tables (DIM_AIRLINE, DIM_AIRPORT,
+--   DIM_DATE) that provide descriptive attributes for grouping and filtering.
+-- ============================================================================
+
+-- 1. DIM_AIRLINE (14 rows from data/raw/airlines.csv)
+CREATE TABLE DIM_AIRLINE (
+    AIRLINE_CODE VARCHAR2(10)  NOT NULL,
+    AIRLINE_NAME VARCHAR2(100) NOT NULL,
+    CONSTRAINT PK_DIM_AIRLINE PRIMARY KEY (AIRLINE_CODE)
+);
+
+-- 2. DIM_AIRPORT (322 rows from data/raw/airports.csv)
+-- Note: LATITUDE and LONGITUDE allow NULL because 3 airports in airports.csv
+--       do not have coordinates.
+CREATE TABLE DIM_AIRPORT (
+    AIRPORT_CODE VARCHAR2(10)  NOT NULL,
+    AIRPORT_NAME VARCHAR2(200) NOT NULL,
+    CITY         VARCHAR2(100) NOT NULL,
+    STATE        VARCHAR2(10)  NOT NULL,
+    COUNTRY      VARCHAR2(50)  NOT NULL,
+    LATITUDE     NUMBER(9, 6),
+    LONGITUDE    NUMBER(9, 6),
+    CONSTRAINT PK_DIM_AIRPORT PRIMARY KEY (AIRPORT_CODE)
+);
+
+-- 3. DIM_DATE (365 rows covering 2015-01-01 to 2015-12-31)
+CREATE TABLE DIM_DATE (
+    FLIGHT_DATE  DATE          NOT NULL,
+    YEAR_NUM     NUMBER(4)     NOT NULL,
+    MONTH_NUM    NUMBER(2)     NOT NULL,
+    MONTH_NAME   VARCHAR2(15)  NOT NULL,
+    DAY_NUM      NUMBER(2)     NOT NULL,
+    DAY_OF_WEEK  NUMBER(1)     NOT NULL,
+    DAY_NAME     VARCHAR2(15)  NOT NULL,
+    QUARTER_NUM  NUMBER(1)     NOT NULL,
+    IS_WEEKEND   NUMBER(1)     NOT NULL,
+    CONSTRAINT PK_DIM_DATE PRIMARY KEY (FLIGHT_DATE),
+    CONSTRAINT CHK_DIM_DATE_WEEKEND CHECK (IS_WEEKEND IN (0, 1))
+);
+
+-- Populate DIM_DATE for all 365 days of 2015
+INSERT INTO DIM_DATE (
+    FLIGHT_DATE, YEAR_NUM, MONTH_NUM, MONTH_NAME, DAY_NUM,
+    DAY_OF_WEEK, DAY_NAME, QUARTER_NUM, IS_WEEKEND
+)
+SELECT
+    dt AS FLIGHT_DATE,
+    EXTRACT(YEAR FROM dt) AS YEAR_NUM,
+    EXTRACT(MONTH FROM dt) AS MONTH_NUM,
+    TRIM(TO_CHAR(dt, 'Month', 'NLS_DATE_LANGUAGE=ENGLISH')) AS MONTH_NAME,
+    EXTRACT(DAY FROM dt) AS DAY_NUM,
+    TO_NUMBER(TO_CHAR(dt, 'D')) AS DAY_OF_WEEK,
+    TRIM(TO_CHAR(dt, 'Day', 'NLS_DATE_LANGUAGE=ENGLISH')) AS DAY_NAME,
+    TO_NUMBER(TO_CHAR(dt, 'Q')) AS QUARTER_NUM,
+    CASE
+        WHEN TRIM(TO_CHAR(dt, 'DY', 'NLS_DATE_LANGUAGE=ENGLISH')) IN ('SAT', 'SUN') THEN 1
+        ELSE 0
+    END AS IS_WEEKEND
+FROM (
+    SELECT DATE '2015-01-01' + (LEVEL - 1) AS dt
+    FROM DUAL
+    CONNECT BY LEVEL <= 365
+);
+COMMIT;
+
+-- 4. FACT_FLIGHTS (5,819,079 rows from data/processed/cleaned_flights.csv)
+-- Note: Columns match cleaned_flights.csv (54 columns) plus surrogate FLIGHT_ID PK.
+--       We do NOT enforce a strict FK to DIM_AIRPORT because 486,165 rows in
+--       October 2015 use 5-digit numeric DOT airport IDs not present in airports.csv.
+--       Instead, analytical views use LEFT JOIN to DIM_AIRPORT.
+CREATE TABLE FACT_FLIGHTS (
+    FLIGHT_ID                NUMBER(12) GENERATED ALWAYS AS IDENTITY,
+    YEAR                     NUMBER(4)     NOT NULL,
+    MONTH                    NUMBER(2)     NOT NULL,
+    DAY                      NUMBER(2)     NOT NULL,
+    DAY_OF_WEEK              NUMBER(1)     NOT NULL,
+    AIRLINE                  VARCHAR2(10)  NOT NULL,
+    FLIGHT_NUMBER            NUMBER(5)     NOT NULL,
+    TAIL_NUMBER              VARCHAR2(20),
+    ORIGIN_AIRPORT           VARCHAR2(10)  NOT NULL,
+    DESTINATION_AIRPORT      VARCHAR2(10)  NOT NULL,
+    SCHEDULED_DEPARTURE      NUMBER(4)     NOT NULL,
+    DEPARTURE_TIME           NUMBER(4),
+    DEPARTURE_DELAY          NUMBER(6),
+    TAXI_OUT                 NUMBER(5),
+    WHEELS_OFF               NUMBER(4),
+    SCHEDULED_TIME           NUMBER(6),
+    ELAPSED_TIME             NUMBER(6),
+    AIR_TIME                 NUMBER(6),
+    DISTANCE                 NUMBER(6)     NOT NULL,
+    WHEELS_ON                NUMBER(4),
+    TAXI_IN                  NUMBER(5),
+    SCHEDULED_ARRIVAL        NUMBER(4)     NOT NULL,
+    ARRIVAL_TIME             NUMBER(4),
+    ARRIVAL_DELAY            NUMBER(6),
+    DIVERTED                 NUMBER(1)     NOT NULL,
+    CANCELLED                NUMBER(1)     NOT NULL,
+    CANCELLATION_REASON      VARCHAR2(5),
+    AIR_SYSTEM_DELAY         NUMBER(6),
+    SECURITY_DELAY           NUMBER(6),
+    AIRLINE_DELAY            NUMBER(6),
+    LATE_AIRCRAFT_DELAY      NUMBER(6),
+    WEATHER_DELAY            NUMBER(6),
+    AIRLINE_STD              VARCHAR2(10)  NOT NULL,
+    AIRLINE_NAME             VARCHAR2(100) NOT NULL,
+    ORIGIN_AIRPORT_STD       VARCHAR2(10)  NOT NULL,
+    DESTINATION_AIRPORT_STD  VARCHAR2(10)  NOT NULL,
+    IS_NUMERIC_AIRPORT_CODE  NUMBER(1)     NOT NULL,
+    FLIGHT_DATE              DATE          NOT NULL,
+    SCHEDULED_DEPARTURE_STR  VARCHAR2(5)   NOT NULL,
+    DEPARTURE_TIME_STR       VARCHAR2(5),
+    WHEELS_OFF_STR           VARCHAR2(5),
+    WHEELS_ON_STR            VARCHAR2(5),
+    SCHEDULED_ARRIVAL_STR    VARCHAR2(5)   NOT NULL,
+    ARRIVAL_TIME_STR         VARCHAR2(5),
+    IS_OVERNIGHT_SCHEDULED   NUMBER(1)     NOT NULL,
+    IS_OVERNIGHT_ACTUAL      NUMBER(1)     NOT NULL,
+    SCHEDULED_DEPARTURE_DT   TIMESTAMP(0)  NOT NULL,
+    SCHEDULED_ARRIVAL_DT     TIMESTAMP(0)  NOT NULL,
+    DEPARTURE_DT             TIMESTAMP(0),
+    ARRIVAL_DT               TIMESTAMP(0),
+    FLIGHT_STATUS            VARCHAR2(15)  NOT NULL,
+    CANCELLATION_REASON_DESC VARCHAR2(40),
+    IS_NEGATIVE_DEP_DELAY    NUMBER(1)     NOT NULL,
+    IS_NEGATIVE_ARR_DELAY    NUMBER(1)     NOT NULL,
+    IS_EXTREME_DELAY         NUMBER(1)     NOT NULL,
+    CONSTRAINT PK_FACT_FLIGHTS PRIMARY KEY (FLIGHT_ID),
+    CONSTRAINT FK_FLIGHTS_AIRLINE FOREIGN KEY (AIRLINE_STD) REFERENCES DIM_AIRLINE (AIRLINE_CODE),
+    CONSTRAINT FK_FLIGHTS_DATE    FOREIGN KEY (FLIGHT_DATE) REFERENCES DIM_DATE (FLIGHT_DATE),
+    CONSTRAINT CHK_FLIGHT_STATUS  CHECK (FLIGHT_STATUS IN ('COMPLETED', 'CANCELLED', 'DIVERTED')),
+    CONSTRAINT CHK_CANCELLED_FLAG CHECK (CANCELLED IN (0, 1)),
+    CONSTRAINT CHK_DIVERTED_FLAG  CHECK (DIVERTED IN (0, 1))
+);
+
+-- 5. Indexes for fast analytical queries and Power BI views
+CREATE INDEX IDX_FACT_FLIGHTS_DATE    ON FACT_FLIGHTS (FLIGHT_DATE);
+CREATE INDEX IDX_FACT_FLIGHTS_AIRLINE ON FACT_FLIGHTS (AIRLINE_STD);
+CREATE INDEX IDX_FACT_FLIGHTS_ORIGIN  ON FACT_FLIGHTS (ORIGIN_AIRPORT_STD);
+CREATE INDEX IDX_FACT_FLIGHTS_DEST    ON FACT_FLIGHTS (DESTINATION_AIRPORT_STD);
+CREATE INDEX IDX_FACT_FLIGHTS_STATUS  ON FACT_FLIGHTS (FLIGHT_STATUS);
+CREATE INDEX IDX_FACT_FLIGHTS_ROUTE   ON FACT_FLIGHTS (ORIGIN_AIRPORT_STD, DESTINATION_AIRPORT_STD);

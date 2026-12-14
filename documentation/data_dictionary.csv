@@ -1,0 +1,41 @@
+file_name,column_name,data_type,description,example_value,important_for_project,can_contain_missing,beginner_explanation
+flights.csv,YEAR,int64,Calendar year of the flight,2015,Yes,No,The year the flight took place (all records are 2015).
+flights.csv,MONTH,int64,Month of the flight (1 to 12),1,Yes,No,Used to group flights by month for monthly delay and cancellation trends.
+flights.csv,DAY,int64,Day of the month (1 to 31),1,Yes,No,Combined with YEAR and MONTH to form the exact flight date.
+flights.csv,DAY_OF_WEEK,int64,Day of the week (1=Monday to 7=Sunday),4,Yes,No,Shows which day of the week the flight operated.
+flights.csv,AIRLINE,string,Two-letter IATA airline carrier code,AS,Yes,No,Identifies the airline operating the flight; joins to airlines.csv.
+flights.csv,FLIGHT_NUMBER,int64,Flight number assigned by the airline,98,No,No,The route/flight number used by the airline for scheduling.
+flights.csv,TAIL_NUMBER,string,Aircraft registration (tail) number,N407AS,No,Yes,Unique ID of the physical airplane; missing for some cancelled flights.
+flights.csv,ORIGIN_AIRPORT,string,Origin airport code (3-letter IATA or 5-digit DOT ID in Oct 2015),ANC,Yes,No,Starting airport of the flight; used for airport and route analyses.
+flights.csv,DESTINATION_AIRPORT,string,Destination airport code (3-letter IATA or 5-digit DOT ID in Oct 2015),SEA,Yes,No,Ending airport of the flight; used for airport and route analyses.
+flights.csv,SCHEDULED_DEPARTURE,float64,Scheduled departure time in HHMM local time,5,Yes,No,Planned departure time (e.g. 5 = 00:05 AM; 1430 = 2:30 PM).
+flights.csv,DEPARTURE_TIME,float64,Actual departure time in HHMM local time,2354,Yes,Yes,Actual time the plane left the gate; missing for most cancelled flights.
+flights.csv,DEPARTURE_DELAY,float64,Difference in minutes between actual and scheduled departure,-11,Yes,Yes,Minutes late (positive) or early (negative) at departure; key KPI.
+flights.csv,TAXI_OUT,float64,Taxi time from gate to takeoff in minutes,21,No,Yes,Minutes spent taxiing on the runway before takeoff.
+flights.csv,WHEELS_OFF,float64,Actual takeoff time in HHMM local time,15,No,Yes,Exact time the aircraft lifted off the runway.
+flights.csv,SCHEDULED_TIME,float64,Planned total trip duration in minutes,205,No,Yes,Expected gate-to-gate duration (6 records missing).
+flights.csv,ELAPSED_TIME,float64,Actual total trip duration in minutes,194,No,Yes,Actual gate-to-gate duration; missing for cancelled/diverted flights.
+flights.csv,AIR_TIME,float64,Time spent in the air in minutes,169,No,Yes,Flight duration from wheels-off to wheels-on; missing if not completed.
+flights.csv,DISTANCE,float64,Distance between origin and destination in miles,1448,Yes,No,Flight distance in miles; useful context for route analysis.
+flights.csv,WHEELS_ON,float64,Actual landing time in HHMM local time,404,No,Yes,Exact time the aircraft touched down on the runway.
+flights.csv,TAXI_IN,float64,Taxi time from landing to arrival gate in minutes,4,No,Yes,Minutes spent taxiing after landing.
+flights.csv,SCHEDULED_ARRIVAL,float64,Scheduled arrival time in HHMM local time,430,Yes,No,Planned arrival time at the destination airport.
+flights.csv,ARRIVAL_TIME,float64,Actual arrival time in HHMM local time,408,Yes,Yes,Actual gate arrival time; missing for cancelled flights.
+flights.csv,ARRIVAL_DELAY,float64,Difference in minutes between actual and scheduled arrival,-22,Yes,Yes,Minutes late (positive) or early (negative) at arrival; key KPI.
+flights.csv,DIVERTED,int64,Diverted flight indicator (1=Diverted; 0=No),0,Yes,No,Marks flights that landed at an alternate airport (have no arrival delay).
+flights.csv,CANCELLED,int64,Cancelled flight indicator (1=Cancelled; 0=No),0,Yes,No,Marks cancelled flights; essential for cancellation rate calculations.
+flights.csv,CANCELLATION_REASON,string,Reason for cancellation (A=Airline; B=Weather; C=NAS; D=Security),A,Yes,Yes,Explains why a flight was cancelled; only populated when CANCELLED=1.
+flights.csv,AIR_SYSTEM_DELAY,float64,Delay in minutes attributed to National Air System,15,No,Yes,Portion of arrival delay caused by air traffic control/system issues.
+flights.csv,SECURITY_DELAY,float64,Delay in minutes attributed to security,0,No,Yes,Portion of arrival delay caused by security screening/incidents.
+flights.csv,AIRLINE_DELAY,float64,Delay in minutes attributed to the airline,20,No,Yes,Portion of arrival delay caused by carrier operations/maintenance.
+flights.csv,LATE_AIRCRAFT_DELAY,float64,Delay in minutes due to previous flight arriving late,30,No,Yes,Portion of arrival delay caused by late-arriving incoming aircraft.
+flights.csv,WEATHER_DELAY,float64,Delay in minutes attributed to weather,0,No,Yes,Portion of arrival delay caused by weather conditions.
+airlines.csv,IATA_CODE,string,Two-letter IATA airline code,UA,Yes,No,Primary key used to join flights.csv AIRLINE column to full airline name.
+airlines.csv,AIRLINE,string,Full name of the airline,United Air Lines Inc.,Yes,No,Human-readable airline name for charts and dashboards.
+airports.csv,IATA_CODE,string,Three-letter IATA airport code,ABE,Yes,No,Primary key used to join origin/destination airport codes to airport details.
+airports.csv,AIRPORT,string,Full name of the airport,Lehigh Valley International Airport,Yes,No,Human-readable airport name for reports and dashboards.
+airports.csv,CITY,string,City where the airport is located,Allentown,Yes,No,City name for geographic grouping.
+airports.csv,STATE,string,Two-letter US state/territory code,PA,Yes,No,State code for geographic filtering.
+airports.csv,COUNTRY,string,Country code,USA,No,No,Country identifier (all USA in this dataset).
+airports.csv,LATITUDE,float64,Geographic latitude of the airport,40.65236,No,Yes,Map coordinate; missing for 3 airports in airports.csv.
+airports.csv,LONGITUDE,float64,Geographic longitude of the airport,-75.4404,No,Yes,Map coordinate; missing for 3 airports in airports.csv.

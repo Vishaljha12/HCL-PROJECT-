@@ -1,0 +1,65 @@
+# Entity-Relationship (ER) Diagram
+
+```mermaid
+erDiagram
+    DIM_AIRLINE {
+        VARCHAR2 AIRLINE_CODE PK
+        VARCHAR2 AIRLINE_NAME
+    }
+
+    DIM_DATE {
+        DATE FLIGHT_DATE PK
+        NUMBER YEAR_NUM
+        NUMBER MONTH_NUM
+        VARCHAR2 MONTH_NAME
+        NUMBER DAY_NUM
+        NUMBER DAY_OF_WEEK
+        VARCHAR2 DAY_NAME
+        NUMBER QUARTER_NUM
+        NUMBER IS_WEEKEND
+    }
+
+    DIM_AIRPORT {
+        VARCHAR2 AIRPORT_CODE PK
+        VARCHAR2 AIRPORT_NAME
+        VARCHAR2 CITY
+        VARCHAR2 STATE
+        VARCHAR2 COUNTRY
+        NUMBER LATITUDE
+        NUMBER LONGITUDE
+    }
+
+    FACT_FLIGHTS {
+        NUMBER FLIGHT_ID PK
+        DATE FLIGHT_DATE FK
+        VARCHAR2 AIRLINE_STD FK
+        VARCHAR2 ORIGIN_AIRPORT_STD
+        VARCHAR2 DESTINATION_AIRPORT_STD
+        NUMBER FLIGHT_NUMBER
+        VARCHAR2 TAIL_NUMBER
+        NUMBER DEPARTURE_DELAY
+        NUMBER ARRIVAL_DELAY
+        NUMBER DISTANCE
+        NUMBER CANCELLED
+        NUMBER DIVERTED
+        VARCHAR2 CANCELLATION_REASON
+        VARCHAR2 FLIGHT_STATUS
+        TIMESTAMP SCHEDULED_DEPARTURE_DT
+        TIMESTAMP SCHEDULED_ARRIVAL_DT
+        TIMESTAMP DEPARTURE_DT
+        TIMESTAMP ARRIVAL_DT
+        NUMBER IS_NUMERIC_AIRPORT_CODE
+        NUMBER IS_OVERNIGHT_SCHEDULED
+        NUMBER IS_OVERNIGHT_ACTUAL
+        NUMBER IS_NEGATIVE_DEP_DELAY
+        NUMBER IS_NEGATIVE_ARR_DELAY
+        NUMBER IS_EXTREME_DELAY
+    }
+
+    DIM_AIRLINE ||--o{ FACT_FLIGHTS : "operates (FK enforced)"
+    DIM_DATE ||--o{ FACT_FLIGHTS : "occurs on (FK enforced)"
+    DIM_AIRPORT ||..o{ FACT_FLIGHTS : "origin/dest (LEFT JOIN; Oct 2015 numeric IDs)"
+```
+
+> [!NOTE]
+> Dotted line between `DIM_AIRPORT` and `FACT_FLIGHTS` indicates a logical relationship joined via `LEFT JOIN` in SQL views rather than a strict `FOREIGN KEY` constraint, preserving the `486,165` October 2015 flights that use 5-digit numeric DOT airport IDs.

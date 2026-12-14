@@ -1,0 +1,408 @@
+{
+  "tests": {
+    "T1_consistency_raw_vs_cleaned_rows": true,
+    "T2_consistency_cancelled_count": true,
+    "T3_consistency_negative_dep_delays": true,
+    "T4_consistency_negative_arr_delays": true,
+    "T5_edge_cancelled_excluded_from_arr_delay": true,
+    "T6_edge_cancelled_missing_arr_time_all": true,
+    "T7_edge_overnight_positive_elapsed_time": true,
+    "T8_edge_overnight_sched_dt_rollover_valid": true,
+    "T9_edge_three_airlines_present": true,
+    "T10_kpi_on_time_pct_valid_range": true
+  },
+  "all_tests_passed": true,
+  "executive_kpis": {
+    "total_flights": 5819079,
+    "completed_flights": 5714008,
+    "cancelled_flights": 89884,
+    "diverted_flights": 15187,
+    "cancellation_rate_pct": 1.54,
+    "avg_departure_delay_min": 9.37,
+    "avg_arrival_delay_min": 4.41,
+    "on_time_flights": 4650569,
+    "on_time_pct": 81.39
+  },
+  "negative_delay_distortion_check": {
+    "actual_avg_dep_delay_with_negatives": 9.37,
+    "distorted_avg_dep_delay_if_zeroed": 12.11,
+    "actual_avg_arr_delay_with_negatives": 4.41,
+    "distorted_avg_arr_delay_if_zeroed": 12.09
+  },
+  "edge_case_counts": {
+    "cancelled_missing_dep_time": 86153,
+    "cancelled_missing_arr_time": 89884,
+    "cancelled_non_null_arr_delay": 0,
+    "overnight_scheduled_count": 183474,
+    "overnight_actual_count": 232819,
+    "overnight_non_positive_elapsed": 0,
+    "overnight_invalid_sched_dt_order": 0
+  },
+  "three_airline_verification": [
+    {
+      "AIRLINE_STD": "AA",
+      "AIRLINE_NAME": "American Airlines Inc.",
+      "total_flights": 725984,
+      "dep_delay_cnt": 715598,
+      "arr_delay_cnt": 712935,
+      "avg_dep_delay": 8.9,
+      "avg_arr_delay": 3.45,
+      "cancelled_flights": 10919,
+      "cancellation_pct": 1.5
+    },
+    {
+      "AIRLINE_STD": "DL",
+      "AIRLINE_NAME": "Delta Air Lines Inc.",
+      "total_flights": 875881,
+      "dep_delay_cnt": 872177,
+      "arr_delay_cnt": 870275,
+      "avg_dep_delay": 7.37,
+      "avg_arr_delay": 0.19,
+      "cancelled_flights": 3824,
+      "cancellation_pct": 0.44
+    },
+    {
+      "AIRLINE_STD": "UA",
+      "AIRLINE_NAME": "United Air Lines Inc.",
+      "total_flights": 515723,
+      "dep_delay_cnt": 509534,
+      "arr_delay_cnt": 507762,
+      "avg_dep_delay": 14.44,
+      "avg_arr_delay": 5.43,
+      "cancelled_flights": 6573,
+      "cancellation_pct": 1.27
+    }
+  ],
+  "all_airlines": [
+    {
+      "AIRLINE_STD": "NK",
+      "AIRLINE_NAME": "Spirit Air Lines",
+      "total_flights": 117379,
+      "avg_dep_delay": 15.94,
+      "avg_arr_delay": 14.47,
+      "cancelled_flights": 2004,
+      "cancellation_pct": 1.71
+    },
+    {
+      "AIRLINE_STD": "F9",
+      "AIRLINE_NAME": "Frontier Airlines Inc.",
+      "total_flights": 90836,
+      "avg_dep_delay": 13.35,
+      "avg_arr_delay": 12.5,
+      "cancelled_flights": 588,
+      "cancellation_pct": 0.65
+    },
+    {
+      "AIRLINE_STD": "B6",
+      "AIRLINE_NAME": "JetBlue Airways",
+      "total_flights": 267048,
+      "avg_dep_delay": 11.51,
+      "avg_arr_delay": 6.68,
+      "cancelled_flights": 4276,
+      "cancellation_pct": 1.6
+    },
+    {
+      "AIRLINE_STD": "EV",
+      "AIRLINE_NAME": "Atlantic Southeast Airlines",
+      "total_flights": 571977,
+      "avg_dep_delay": 8.72,
+      "avg_arr_delay": 6.59,
+      "cancelled_flights": 15231,
+      "cancellation_pct": 2.66
+    },
+    {
+      "AIRLINE_STD": "MQ",
+      "AIRLINE_NAME": "American Eagle Airlines Inc.",
+      "total_flights": 294632,
+      "avg_dep_delay": 10.13,
+      "avg_arr_delay": 6.46,
+      "cancelled_flights": 15025,
+      "cancellation_pct": 5.1
+    },
+    {
+      "AIRLINE_STD": "OO",
+      "AIRLINE_NAME": "Skywest Airlines Inc.",
+      "total_flights": 588353,
+      "avg_dep_delay": 7.8,
+      "avg_arr_delay": 5.85,
+      "cancelled_flights": 9960,
+      "cancellation_pct": 1.69
+    },
+    {
+      "AIRLINE_STD": "UA",
+      "AIRLINE_NAME": "United Air Lines Inc.",
+      "total_flights": 515723,
+      "avg_dep_delay": 14.44,
+      "avg_arr_delay": 5.43,
+      "cancelled_flights": 6573,
+      "cancellation_pct": 1.27
+    },
+    {
+      "AIRLINE_STD": "VX",
+      "AIRLINE_NAME": "Virgin America",
+      "total_flights": 61903,
+      "avg_dep_delay": 9.02,
+      "avg_arr_delay": 4.74,
+      "cancelled_flights": 534,
+      "cancellation_pct": 0.86
+    },
+    {
+      "AIRLINE_STD": "WN",
+      "AIRLINE_NAME": "Southwest Airlines Co.",
+      "total_flights": 1261855,
+      "avg_dep_delay": 10.58,
+      "avg_arr_delay": 4.37,
+      "cancelled_flights": 16043,
+      "cancellation_pct": 1.27
+    },
+    {
+      "AIRLINE_STD": "US",
+      "AIRLINE_NAME": "US Airways Inc.",
+      "total_flights": 198715,
+      "avg_dep_delay": 6.14,
+      "avg_arr_delay": 3.71,
+      "cancelled_flights": 4067,
+      "cancellation_pct": 2.05
+    },
+    {
+      "AIRLINE_STD": "AA",
+      "AIRLINE_NAME": "American Airlines Inc.",
+      "total_flights": 725984,
+      "avg_dep_delay": 8.9,
+      "avg_arr_delay": 3.45,
+      "cancelled_flights": 10919,
+      "cancellation_pct": 1.5
+    },
+    {
+      "AIRLINE_STD": "HA",
+      "AIRLINE_NAME": "Hawaiian Airlines Inc.",
+      "total_flights": 76272,
+      "avg_dep_delay": 0.49,
+      "avg_arr_delay": 2.02,
+      "cancelled_flights": 171,
+      "cancellation_pct": 0.22
+    },
+    {
+      "AIRLINE_STD": "DL",
+      "AIRLINE_NAME": "Delta Air Lines Inc.",
+      "total_flights": 875881,
+      "avg_dep_delay": 7.37,
+      "avg_arr_delay": 0.19,
+      "cancelled_flights": 3824,
+      "cancellation_pct": 0.44
+    },
+    {
+      "AIRLINE_STD": "AS",
+      "AIRLINE_NAME": "Alaska Airlines Inc.",
+      "total_flights": 172521,
+      "avg_dep_delay": 1.79,
+      "avg_arr_delay": -0.98,
+      "cancelled_flights": 669,
+      "cancellation_pct": 0.39
+    }
+  ],
+  "monthly_kpis": [
+    {
+      "MONTH": 1,
+      "total_flights": 469968,
+      "cancelled_flights": 11982,
+      "cancellation_pct": 2.55,
+      "avg_dep_delay": 9.76,
+      "avg_arr_delay": 5.81
+    },
+    {
+      "MONTH": 2,
+      "total_flights": 429191,
+      "cancelled_flights": 20517,
+      "cancellation_pct": 4.78,
+      "avg_dep_delay": 11.89,
+      "avg_arr_delay": 8.32
+    },
+    {
+      "MONTH": 3,
+      "total_flights": 504312,
+      "cancelled_flights": 11002,
+      "cancellation_pct": 2.18,
+      "avg_dep_delay": 9.66,
+      "avg_arr_delay": 4.92
+    },
+    {
+      "MONTH": 4,
+      "total_flights": 485151,
+      "cancelled_flights": 4520,
+      "cancellation_pct": 0.93,
+      "avg_dep_delay": 7.72,
+      "avg_arr_delay": 3.16
+    },
+    {
+      "MONTH": 5,
+      "total_flights": 496993,
+      "cancelled_flights": 5694,
+      "cancellation_pct": 1.15,
+      "avg_dep_delay": 9.45,
+      "avg_arr_delay": 4.49
+    },
+    {
+      "MONTH": 6,
+      "total_flights": 503897,
+      "cancelled_flights": 9120,
+      "cancellation_pct": 1.81,
+      "avg_dep_delay": 13.99,
+      "avg_arr_delay": 9.6
+    },
+    {
+      "MONTH": 7,
+      "total_flights": 520718,
+      "cancelled_flights": 4806,
+      "cancellation_pct": 0.92,
+      "avg_dep_delay": 11.39,
+      "avg_arr_delay": 6.43
+    },
+    {
+      "MONTH": 8,
+      "total_flights": 510536,
+      "cancelled_flights": 5052,
+      "cancellation_pct": 0.99,
+      "avg_dep_delay": 9.93,
+      "avg_arr_delay": 4.61
+    },
+    {
+      "MONTH": 9,
+      "total_flights": 464946,
+      "cancelled_flights": 2075,
+      "cancellation_pct": 0.45,
+      "avg_dep_delay": 4.82,
+      "avg_arr_delay": -0.77
+    },
+    {
+      "MONTH": 10,
+      "total_flights": 486165,
+      "cancelled_flights": 2454,
+      "cancellation_pct": 0.5,
+      "avg_dep_delay": 4.98,
+      "avg_arr_delay": -0.78
+    },
+    {
+      "MONTH": 11,
+      "total_flights": 467972,
+      "cancelled_flights": 4599,
+      "cancellation_pct": 0.98,
+      "avg_dep_delay": 6.94,
+      "avg_arr_delay": 1.1
+    },
+    {
+      "MONTH": 12,
+      "total_flights": 479230,
+      "cancelled_flights": 8063,
+      "cancellation_pct": 1.68,
+      "avg_dep_delay": 11.78,
+      "avg_arr_delay": 6.09
+    }
+  ],
+  "top5_origin_airports_ge_5000": [
+    {
+      "ORIGIN_AIRPORT_STD": "ORD",
+      "total_flights": 285884,
+      "avg_dep_delay": 14.15,
+      "cancellation_pct": 2.99
+    },
+    {
+      "ORIGIN_AIRPORT_STD": "EWR",
+      "total_flights": 101772,
+      "avg_dep_delay": 13.64,
+      "cancellation_pct": 3.06
+    },
+    {
+      "ORIGIN_AIRPORT_STD": "BWI",
+      "total_flights": 86079,
+      "avg_dep_delay": 13.34,
+      "cancellation_pct": 1.78
+    },
+    {
+      "ORIGIN_AIRPORT_STD": "LGA",
+      "total_flights": 99605,
+      "avg_dep_delay": 13.23,
+      "cancellation_pct": 4.55
+    },
+    {
+      "ORIGIN_AIRPORT_STD": "MDW",
+      "total_flights": 80886,
+      "avg_dep_delay": 12.86,
+      "cancellation_pct": 2.42
+    }
+  ],
+  "top5_worst_routes_ge_1000": [
+    {
+      "route": "DFW -> TYS",
+      "total_flights": 1626,
+      "avg_dep_delay": 16.75,
+      "avg_arr_delay": 18.5,
+      "cancellation_pct": 2.95
+    },
+    {
+      "route": "ORD -> DEN",
+      "total_flights": 5613,
+      "avg_dep_delay": 22.29,
+      "avg_arr_delay": 18.14,
+      "cancellation_pct": 1.35
+    },
+    {
+      "route": "RIC -> LGA",
+      "total_flights": 1381,
+      "avg_dep_delay": 16.48,
+      "avg_arr_delay": 17.89,
+      "cancellation_pct": 6.81
+    },
+    {
+      "route": "SBN -> ORD",
+      "total_flights": 1144,
+      "avg_dep_delay": 16.92,
+      "avg_arr_delay": 17.29,
+      "cancellation_pct": 5.07
+    },
+    {
+      "route": "RDU -> LGA",
+      "total_flights": 1878,
+      "avg_dep_delay": 17.58,
+      "avg_arr_delay": 17.2,
+      "cancellation_pct": 10.49
+    }
+  ],
+  "top5_worst_routes_unfiltered": [
+    {
+      "route": "GJT -> ASE",
+      "total_flights": 3,
+      "avg_dep_delay": 22.0,
+      "avg_arr_delay": NaN,
+      "cancellation_pct": 0.0
+    },
+    {
+      "route": "FAR -> JMS",
+      "total_flights": 2,
+      "avg_dep_delay": 41.5,
+      "avg_arr_delay": NaN,
+      "cancellation_pct": 0.0
+    },
+    {
+      "route": "GSO -> ROA",
+      "total_flights": 2,
+      "avg_dep_delay": 91.0,
+      "avg_arr_delay": NaN,
+      "cancellation_pct": 50.0
+    },
+    {
+      "route": "ORD -> GJT",
+      "total_flights": 2,
+      "avg_dep_delay": 70.5,
+      "avg_arr_delay": NaN,
+      "cancellation_pct": 0.0
+    },
+    {
+      "route": "STL -> PIA",
+      "total_flights": 2,
+      "avg_dep_delay": 140.0,
+      "avg_arr_delay": NaN,
+      "cancellation_pct": 0.0
+    }
+  ]
+}

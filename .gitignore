@@ -1,0 +1,30 @@
+# Large raw & processed datasets (download from Kaggle & regenerate locally)
+data/raw/*.csv
+data/processed/*.csv
+*.zip
+
+# Credentials & secrets (NEVER commit)
+.kaggle/
+kaggle.json
+.env
+*.pem
+*.key
+
+# Oracle SQL*Loader temporary logs & bad files
+*.log
+*.bad
+*.dsc
+
+# Python & Jupyter
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+.venv/
+venv/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
